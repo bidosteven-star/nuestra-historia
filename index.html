@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuestra Historia</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: rgba(0,0,0,0.35);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 560px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    button {
+      background: white;
+      color: #2a5298;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      width: 80%;
+      margin-top: 15px;
+      text-align: center;
+    }
+    .hint {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🎵 MÚSICA DE FONDO -->
+<audio id="bgMusic" loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="game">
+  <h2>🔐 Acceso especial</h2>
+  <p>Esto no es un juego cualquiera.</p>
+  <p>Es un recuerdo que solo alguien especial puede abrir.</p>
+
+  <p><strong>¿Cuál fue la primera película que vimos juntos?</strong></p>
+  <input type="text" id="answer" placeholder="Pista: fue en nuestra primera salida 😊">
+  <br><br>
+  <button onclick="checkAnswer()">Entrar</button>
+
+  <p class="hint">No pasa nada si dudas… lo importante es la intención.</p>
+</div>
+
+<script>
+  const music = document.getElementById("bgMusic");
+
+  function fadeInMusic() {
+    music.volume = 0;
+    music.play();
+
+    let fade = setInterval(() => {
+      if (music.volume < 0.4) {
+        music.volume += 0.01;
+      } else {
+        music.volume = 0.4;
+        clearInterval(fade);
+      }
+    }, 200);
+  }
+
+  function checkAnswer() {
+    const r = document.getElementById("answer").value.toLowerCase();
+    if (r.includes("ilusionistas")) {
+      fadeInMusic();
+      escenaUno();
+    } else {
+      alert(
+        "Tal vez no fue esa…\n" +
+        "pero lo que sí recuerdo es la película,\n" +
+        "el malecón, el mar… y lo bien que se sintió ese día 🌊"
+      );
+    }
+  }
+
+  function escenaUno() {
+    document.getElementById("game").innerHTML = `
+      <p>A veces las historias empiezan sin avisar…</p>
+      <p>como una salida casual que termina siendo un recuerdo especial.</p>
+      <button onclick="escenaDos()">Seguir</button>
+    `;
+  }
+
+  function escenaDos() {
+    document.getElementById("game").innerHTML = `
+      <p>Después de esa película, hubo algo aún mejor…</p>
+      <p>una conversación tranquila, el mar de fondo y el tiempo sin prisa.</p>
+      <button onclick="escenaTres()">Seguir</button>
+    `;
+  }
+
+  function escenaTres() {
+    document.getElementById("game").innerHTML = `
+      <p>¿Qué lugar te transmite más calma?</p>
+      <button onclick="escenaCuatro()">El mar 🌊</button>
+      <button onclick="escenaCuatro()">Escribir en silencio ✍️</button>
+      <button onclick="escenaCuatro()">Una buena conversación 💬</button>
+    `;
+  }
+
+  function escenaCuatro() {
+    document.getElementById("game").innerHTML = `
+      <p>Hay personas que sonríen bonito…</p>
+      <p>y luego estás tú.</p>
+      <p>Tu sonrisa cambia el ambiente sin pedir permiso.</p>
+      <button onclick="escenaCinco()">Seguir</button>
+    `;
+  }
+
+  function escenaCinco() {
+    document.getElementById("game").innerHTML = `
+      <p>Algo que me encanta de nosotros</p>
+      <p>es cómo usamos las palabras para acercarnos.</p>
+      <p>Tú escribes un poema…</p>
+      <p>y yo intento responderte con otro.</p>
+      <button onclick="escenaSeis()">Seguir</button>
+    `;
+  }
+
+  function escenaSeis() {
+    document.getElementById("game").innerHTML = `
+      <p>Cuando escribes un poema,</p>
+      <p>¿qué suele aparecer primero?</p>
+      <button onclick="escenaSiete()">Una emoción</button>
+      <button onclick="escenaSiete()">Una imagen</button>
+      <button onclick="escenaSiete()">Una persona</button>
+    `;
+  }
+
+  function escenaSiete() {
+    document.getElementById("game").innerHTML = `
+      <p>En esta etapa de tu vida, te sientes más…</p>
+      <button onclick="escenaOcho()">En calma 🌿</button>
+      <button onclick="escenaOcho()">Curiosa ✨</button>
+      <button onclick="escenaOcho()">Creativa ✍️</button>
+    `;
+  }
+
+  function escenaOcho() {
+    document.getElementById("game").innerHTML = `
+      <p>Hay algo que admiro mucho de ti:</p>
+      <p>tu corazón tan limpio</p>
+      <p>y la forma tan bonita en la que sientes el mundo.</p>
+      <button onclick="escenaNueve()">Seguir</button>
+    `;
+  }
+
+  function escenaNueve() {
+    document.getElementById("game").innerHTML = `
+      <p>Si este momento fuera un poema,</p>
+      <p>¿qué título le pondrías?</p>
+      <button onclick="final()">Entre palabras y mar</button>
+      <button onclick="final()">Sin prisa</button>
+      <button onclick="final()">Lo que se va construyendo</button>
+    `;
+  }
+
+  function final() {
+    document.getElementById("game").innerHTML = `
+      <h3>No sé exactamente a dónde nos lleve esta historia.</h3>
+      <p>Y creo que no hace falta saberlo todavía.</p>
+      <p>Pero me gusta cómo se siente ir construyéndola contigo,</p>
+      <p>con calma, con palabras sinceras y con respeto.</p>
+      <h2>¿Seguimos construyendo nuestra historia?</h2>
+
+      <button onclick="alert('Entonces sigamos… sin prisa, pero con ganas 🌊✨')">
+        Sí, sigamos
+      </button>
+
+      <br><br>
+
+      <button onclick="reiniciar()">
+        Volver al inicio 🔁
+      </button>
+    `;
+  }
+
+  function reiniciar() {
+    music.pause();
+    music.currentTime = 0;
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
